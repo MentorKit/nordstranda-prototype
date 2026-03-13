@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nordstranda Camping — Fishing Holidays in Farsund, Norway</title>
+  <meta name="description" content="Sea apartments and world-class fishing holidays in Farsund, Norway. Stay in our sea cabins by the Farsund archipelago and fish for cod, coalfish, mackerel and halibut.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Hero (home only) ───────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: #1c2b28;
+    }
+    .hero-bg video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.2s ease;
+    }
+    .hero-bg video.loaded { opacity: 1; }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(28,43,40,0.15) 0%, rgba(28,43,40,0.35) 50%, rgba(28,43,40,0.82) 100%);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 3rem 5rem;
+      max-width: 900px;
+    }
+    .hero-content .overline { color: var(--summer-pale); margin-bottom: 1.2rem; }
+    .hero-content h1 { color: var(--white); margin-bottom: 1.5rem; }
+    .hero-content h1 em { font-style: italic; color: var(--summer-pale); }
+    .hero-subtitle {
+      font-family: var(--ff-display);
+      font-size: 1.3rem;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 2.5rem;
+      max-width: 560px;
+    }
+    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .scroll-indicator {
+      position: absolute;
+      right: 3rem;
+      bottom: 3rem;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .scroll-indicator span {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      writing-mode: vertical-rl;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse { 0%,100%{ opacity:0.4; transform:scaleY(1); } 50%{ opacity:1; transform:scaleY(1.2); } }
+
+    /* ── Intro section ──────────────────────────────── */
+    .intro-section { background: var(--white); }
+    .intro-inner { max-width: 1280px; margin: 0 auto; padding: 6rem 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .intro-kicker { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--spring); display: block; margin-bottom: 1rem; }
+    .intro-text h2 { margin-bottom: 1.5rem; }
+    .intro-text p { margin-bottom: 1.2rem; }
+    .intro-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
+    .intro-metric { padding: 1.5rem; background: var(--light); border-radius: 2px; }
+    .intro-metric .num { font-family: var(--ff-display); font-size: 2rem; font-weight: 300; color: var(--spring); }
+    .intro-metric .lbl { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid); margin-top: 0.2rem; }
+    .intro-image { position: relative; }
+    .intro-image img { width: 100%; height: 480px; object-fit: cover; border-radius: 2px; }
+    .intro-image-tag {
+      position: absolute; bottom: -1.5rem; right: -1.5rem;
+      background: var(--summer); color: var(--dark); padding: 1.2rem 1.5rem; border-radius: 2px;
+    }
+    .intro-image-tag .num { font-family: var(--ff-display); font-size: 2.5rem; font-weight: 600; line-height: 1; }
+    .intro-image-tag .lbl { font-size: 0.65rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.8; margin-top: 0.3rem; }
+
+    /* ── Page teasers ───────────────────────────────── */
+    .teasers-section { padding: 6rem 3rem; max-width: 1280px; margin: 0 auto; }
+    .teaser-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 3.5rem; }
+    .teaser-card { position: relative; overflow: hidden; cursor: pointer; }
+    .teaser-card img { width: 100%; height: 420px; object-fit: cover; transition: transform 0.6s ease; display: block; }
+    .teaser-card:hover img { transform: scale(1.04); }
+    .teaser-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(28,43,40,0.88) 0%, rgba(28,43,40,0.1) 55%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem;
+      transition: background 0.3s;
+    }
+    .teaser-card:hover .teaser-overlay { background: linear-gradient(to top, rgba(28,43,40,0.92) 0%, rgba(28,43,40,0.2) 55%); }
+    .teaser-tag {
+      font-size: 0.62rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--summer-pale); margin-bottom: 0.5rem;
+    }
+    .teaser-card h3 { color: white; font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .teaser-card p { color: rgba(255,255,255,0.65); font-size: 0.85rem; line-height: 1.5; margin-bottom: 1rem; }
+    .teaser-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--summer-pale); transition: gap 0.2s;
+    }
+    .teaser-card:hover .teaser-link { gap: 0.8rem; }
+
+    /* ── Farsund teaser (wide) ──────────────────────── */
+    .farsund-teaser { margin: 2px; position: relative; overflow: hidden; }
+    .farsund-teaser img { width: 100%; height: 280px; object-fit: cover; transition: transform 0.6s; display: block; }
+    .farsund-teaser:hover img { transform: scale(1.03); }
+    .farsund-teaser-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(28,43,40,0.85) 0%, rgba(28,43,40,0.2) 60%);
+      display: flex; align-items: center; padding: 3rem;
+    }
+    .farsund-teaser-content { max-width: 420px; }
+    .farsund-teaser-content .overline { color: var(--autumn); margin-bottom: 0.8rem; }
+    .farsund-teaser-content h3 { color: white; font-size: 2rem; margin-bottom: 0.8rem; }
+    .farsund-teaser-content p { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+    @media (max-width: 1024px) {
+      .intro-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .intro-image { display: none; }
+      .teaser-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hero-content { padding: 0 1.5rem 4rem; }
+      .teasers-section { padding: 4rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="nav">
+    <a href="index.html" class="nav-logo">
+      <img src="logo-hvit.png" alt="Nordstranda Camping" class="logo-light">
+      <img src="logo-sort.png" alt="Nordstranda Camping" class="logo-dark">
+    </a>
+    <ul class="nav-links">
+      <li><a href="apartments.html">Apartments</a></li>
+      <li><a href="fishing.html">Fishing</a></li>
+      <li><a href="archipelago.html">Archipelago</a></li>
+      <li><a href="farsund.html">Farsund</a></li>
+      <li><a href="booking.html" class="nav-cta">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-bg">
+      <video autoplay muted loop playsinline>
+        <source src="https://assets.mixkit.co/videos/5363/5363-1080.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-content">
+      <span class="overline">Farsund, Norway · Sea Apartments &amp; Fishing</span>
+      <h1>Where the <em>sea</em><br>meets silence</h1>
+      <p class="hero-subtitle">Two private sea apartments by the Farsund archipelago — your base for world-class fishing in the Norwegian Skagerrak.</p>
+      <div class="hero-actions">
+        <a href="booking.html" class="btn-primary">Book Your Stay</a>
+        <a href="fishing.html" class="btn-ghost">Explore Fishing</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- Highlights bar -->
+  <div class="highlights">
+    <div class="highlight-item">
+      <div class="highlight-icon">🏠</div>
+      <div class="highlight-label">Accommodation</div>
+      <div class="highlight-value">2 Sea Apartments</div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-icon">🎣</div>
+      <div class="highlight-label">Fishing</div>
+      <div class="highlight-value">Year-round</div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-icon">⛵</div>
+      <div class="highlight-label">Boat</div>
+      <div class="highlight-value">Included</div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-icon">🏝️</div>
+      <div class="highlight-label">Islands</div>
+      <div class="highlight-value">The Archipelago</div>
+    </div>
+    <div class="highlight-item">
+      <div class="highlight-icon">📍</div>
+      <div class="highlight-label">Location</div>
+      <div class="highlight-value">Farsund, Norway</div>
+    </div>
+  </div>
+
+  <!-- Intro section -->
+  <section class="intro-section">
+    <div class="intro-inner">
+      <div class="intro-text reveal">
+        <span class="intro-kicker">Welcome to Nordstranda</span>
+        <h2>A genuine Norwegian fishing holiday</h2>
+        <p>Nestled along the shores of Farsund in southern Norway, Nordstranda offers two private sea apartments with direct water access. The surrounding archipelago provides some of the best sea fishing in Scandinavia.</p>
+        <p>From our jetty you can cast your line for cod, coalfish, mackerel and — if you're lucky — halibut. The calm inner waters and the open Skagerrak are both within easy reach by boat.</p>
+        <div class="intro-metrics">
+          <div class="intro-metric">
+            <div class="num">4–6</div>
+            <div class="lbl">Guests per apartment</div>
+          </div>
+          <div class="intro-metric">
+            <div class="num">10+</div>
+            <div class="lbl">Fish species nearby</div>
+          </div>
+          <div class="intro-metric">
+            <div class="num">3 h</div>
+            <div class="lbl">From Oslo by car</div>
+          </div>
+          <div class="intro-metric">
+            <div class="num">365</div>
+            <div class="lbl">Days of open sea</div>
+          </div>
+        </div>
+      </div>
+      <div class="intro-image reveal reveal-delay-2">
+        <img src="https://picsum.photos/seed/nordic-coast/800/600" alt="Nordstranda sea view">
+        <div class="intro-image-tag">
+          <div class="num">2</div>
+          <div class="lbl">Sea Apartments</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teasers -->
+  <section class="teasers-section">
+    <div class="section-header reveal">
+      <span class="overline">Explore</span>
+      <h2>Everything you need<br>for the perfect stay</h2>
+    </div>
+    <div class="teaser-grid">
+      <a href="apartments.html" class="teaser-card reveal">
+        <img src="https://picsum.photos/seed/cabin-sea/600/500" alt="Sea Apartments">
+        <div class="teaser-overlay">
+          <span class="teaser-tag">Accommodation</span>
+          <h3>Sea Apartments</h3>
+          <p>Two private apartments by the water's edge, fully equipped for self-catering stays.</p>
+          <span class="teaser-link">View apartments →</span>
+        </div>
+      </a>
+      <a href="fishing.html" class="teaser-card reveal reveal-delay-1">
+        <img src="https://picsum.photos/seed/sea-fishing/600/500" alt="Fishing">
+        <div class="teaser-overlay">
+          <span class="teaser-tag">Fishing</span>
+          <h3>World-class Fishing</h3>
+          <p>Trolling, bottom fishing, and coastal angling in the Skagerrak — some of Norway's richest waters.</p>
+          <span class="teaser-link">Explore fishing →</span>
+        </div>
+      </a>
+      <a href="archipelago.html" class="teaser-card reveal reveal-delay-2">
+        <img src="https://picsum.photos/seed/norway-islands/600/500" alt="Archipelago">
+        <div class="teaser-overlay">
+          <span class="teaser-tag">Nature</span>
+          <h3>The Archipelago</h3>
+          <p>Hundreds of islands and skerries to explore by boat, kayak or on foot.</p>
+          <span class="teaser-link">Discover islands →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Farsund wide teaser -->
+    <a href="farsund.html" class="farsund-teaser reveal" style="display:block; margin-top: 2px;">
+      <img src="https://picsum.photos/seed/farsund-town/1200/400" alt="Farsund">
+      <div class="farsund-teaser-overlay">
+        <div class="farsund-teaser-content">
+          <span class="overline">The Region</span>
+          <h3>Farsund &amp; Lista</h3>
+          <p>A charming coastal town with centuries of maritime history, Lista Lighthouse, and some of the warmest summers in Norway.</p>
+          <span class="teaser-link" style="color: var(--summer-pale);">Discover Farsund →</span>
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- CTA banner -->
+  <div class="cta-banner reveal">
+    <h2>Ready to cast your line?</h2>
+    <p>Book one of our sea apartments for your next fishing holiday in southern Norway. Available spring through winter.</p>
+    <div class="cta-actions">
+      <a href="booking.html" class="btn-primary">Check Availability</a>
+      <a href="apartments.html" class="btn-ghost" style="border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.75);">View Apartments</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo-hvit.png" alt="Nordstranda Camping" style="height:40px; opacity:0.8; margin-bottom:1rem;">
+          <p>Sea apartments and fishing holidays in Farsund, southern Norway. Direct water access, boat included, year-round availability.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="apartments.html">Sea Apartments</a></li>
+            <li><a href="fishing.html">Fishing</a></li>
+            <li><a href="archipelago.html">The Archipelago</a></li>
+            <li><a href="farsund.html">Farsund &amp; Lista</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Plan your stay</h5>
+          <ul>
+            <li><a href="booking.html">Book Now</a></li>
+            <li><a href="booking.html">Prices &amp; Availability</a></li>
+            <li><a href="booking.html">Getting Here</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="mailto:post@nordstrandacamping.no">post@nordstrandacamping.no</a></li>
+            <li><a href="tel:+4791234567">+47 912 34 567</a></li>
+            <li><a href="#">Nordstranda, Farsund</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Nordstranda Camping. All rights reserved.</span>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const nav = document.getElementById('nav');
+
+      // Scroll: toggle .scrolled
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 60);
+      });
+
+      // Video fade-in
+      const video = document.querySelector('#hero video');
+      if (video) {
+        video.addEventListener('canplay', () => video.classList.add('loaded'));
+        if (video.readyState >= 3) video.classList.add('loaded');
+      }
+
+      // Scroll reveal
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>

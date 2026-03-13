@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Stay — Nordstranda Camping, Farsund</title>
+  <meta name="description" content="Book a sea apartment at Nordstranda Camping in Farsund, Norway. Check availability and send your enquiry for a fishing holiday in the Norwegian Skagerrak.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Booking-specific styles ───────────────────── */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .booking-info { }
+    .booking-info h3 { margin-bottom: 1rem; }
+    .booking-info p { margin-bottom: 1.5rem; }
+
+    .price-table { margin-top: 2.5rem; }
+    .price-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 0.9rem 0; border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .price-row:first-child { border-top: 1px solid rgba(0,0,0,0.07); }
+    .price-apt { font-family: var(--ff-display); font-size: 1.05rem; color: var(--dark); font-weight: 600; }
+    .price-detail { font-size: 0.82rem; color: var(--mid); }
+    .price-amount { font-family: var(--ff-display); font-size: 1.2rem; color: var(--spring); font-weight: 300; }
+    .price-note { font-size: 0.72rem; color: var(--mid); margin-top: 1.2rem; font-style: italic; }
+
+    .contact-strip {
+      background: var(--light); border-radius: 2px; padding: 3rem;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+      margin-top: 5rem;
+    }
+    .contact-item { text-align: center; }
+    .contact-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .contact-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.4rem; }
+    .contact-value { font-family: var(--ff-display); font-size: 1.1rem; color: var(--dark); }
+    .contact-value a { color: var(--spring); }
+
+    @media (max-width: 1024px) {
+      .booking-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .contact-strip { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="nav" class="solid">
+    <a href="index.html" class="nav-logo">
+      <img src="logo-hvit.png" alt="Nordstranda Camping" class="logo-light">
+      <img src="logo-sort.png" alt="Nordstranda Camping" class="logo-dark">
+    </a>
+    <ul class="nav-links">
+      <li><a href="apartments.html">Apartments</a></li>
+      <li><a href="fishing.html">Fishing</a></li>
+      <li><a href="archipelago.html">Archipelago</a></li>
+      <li><a href="farsund.html">Farsund</a></li>
+      <li><a href="booking.html" class="nav-cta active">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page hero -->
+  <div class="page-hero dark">
+    <div class="page-hero-inner">
+      <span class="overline">Reservations</span>
+      <h1>Book Your Stay</h1>
+      <p>Check availability and send us your enquiry. We'll confirm your booking within 24 hours.</p>
+    </div>
+  </div>
+
+  <!-- Booking section -->
+  <section style="background: var(--white);">
+    <div class="section-inner">
+      <div class="booking-grid">
+
+        <!-- Left: availability + pricing -->
+        <div class="booking-info reveal">
+          <span class="overline">Availability</span>
+          <h2 style="margin-bottom: 1.5rem;">Check the calendar</h2>
+          <p>Select your preferred dates below and choose your apartment. We rent by the week (Saturday to Saturday) during peak season, and with more flexibility in shoulder months.</p>
+
+          <!-- Calendar -->
+          <div class="calendar" style="margin-bottom: 2rem;">
+            <div class="cal-header">
+              <span class="cal-month">June 2025</span>
+              <div class="cal-nav">
+                <button>‹</button>
+                <button>›</button>
+              </div>
+            </div>
+            <div class="cal-grid">
+              <div class="cal-day-label">Mo</div>
+              <div class="cal-day-label">Tu</div>
+              <div class="cal-day-label">We</div>
+              <div class="cal-day-label">Th</div>
+              <div class="cal-day-label">Fr</div>
+              <div class="cal-day-label">Sa</div>
+              <div class="cal-day-label">Su</div>
+              <!-- Week 1 -->
+              <div class="cal-day"></div>
+              <div class="cal-day"></div>
+              <div class="cal-day"></div>
+              <div class="cal-day"></div>
+              <div class="cal-day"></div>
+              <div class="cal-day available">1</div>
+              <div class="cal-day booked">2</div>
+              <!-- Week 2 -->
+              <div class="cal-day booked">3</div>
+              <div class="cal-day booked">4</div>
+              <div class="cal-day booked">5</div>
+              <div class="cal-day booked">6</div>
+              <div class="cal-day booked">7</div>
+              <div class="cal-day booked">8</div>
+              <div class="cal-day booked">9</div>
+              <!-- Week 3 -->
+              <div class="cal-day available">10</div>
+              <div class="cal-day available">11</div>
+              <div class="cal-day available">12</div>
+              <div class="cal-day available">13</div>
+              <div class="cal-day available">14</div>
+              <div class="cal-day selected">15</div>
+              <div class="cal-day available">16</div>
+              <!-- Week 4 -->
+              <div class="cal-day available">17</div>
+              <div class="cal-day available">18</div>
+              <div class="cal-day available">19</div>
+              <div class="cal-day available">20</div>
+              <div class="cal-day available">21</div>
+              <div class="cal-day available">22</div>
+              <div class="cal-day available">23</div>
+              <!-- Week 5 -->
+              <div class="cal-day booked">24</div>
+              <div class="cal-day booked">25</div>
+              <div class="cal-day booked">26</div>
+              <div class="cal-day booked">27</div>
+              <div class="cal-day booked">28</div>
+              <div class="cal-day booked">29</div>
+              <div class="cal-day booked">30</div>
+            </div>
+            <div class="cal-legend">
+              <div class="cal-legend-item">
+                <div class="cal-legend-dot" style="background: rgba(138,197,137,0.3);"></div>
+                Available
+              </div>
+              <div class="cal-legend-item">
+                <div class="cal-legend-dot" style="background: rgba(114,156,172,0.15);"></div>
+                Booked
+              </div>
+              <div class="cal-legend-item">
+                <div class="cal-legend-dot" style="background: var(--summer);"></div>
+                Selected
+              </div>
+            </div>
+          </div>
+
+          <!-- Pricing -->
+          <div class="price-table">
+            <span class="overline" style="margin-bottom: 1rem; display:block;">Prices per week</span>
+            <div class="price-row">
+              <div>
+                <div class="price-apt">The Fisherman's Lodge</div>
+                <div class="price-detail">Apt 1 · up to 6 guests · sauna</div>
+              </div>
+              <div class="price-amount">From NOK 12,000</div>
+            </div>
+            <div class="price-row">
+              <div>
+                <div class="price-apt">The Sea Cabin</div>
+                <div class="price-detail">Apt 2 · up to 4 guests</div>
+              </div>
+              <div class="price-amount">From NOK 8,500</div>
+            </div>
+            <p class="price-note">Prices include boat and motor. Peak season (July–August) rates are higher. Contact us for exact pricing and availability for your dates.</p>
+          </div>
+        </div>
+
+        <!-- Right: enquiry form -->
+        <div class="reveal reveal-delay-1">
+          <span class="overline">Send an enquiry</span>
+          <h2 style="margin-bottom: 1.5rem;">Get in touch</h2>
+          <div class="form-wrap">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">First name</label>
+                <input type="text" id="first-name" placeholder="Hans">
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last name</label>
+                <input type="text" id="last-name" placeholder="Müller">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input type="email" id="email" placeholder="hans@example.com">
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone number</label>
+              <input type="tel" id="phone" placeholder="+49 123 456 789">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="arrival">Arrival date</label>
+                <input type="date" id="arrival">
+              </div>
+              <div class="form-group">
+                <label for="departure">Departure date</label>
+                <input type="date" id="departure">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="apartment">Apartment preference</label>
+              <select id="apartment">
+                <option value="">Select an apartment...</option>
+                <option value="apt1">The Fisherman's Lodge (up to 6 guests, sauna)</option>
+                <option value="apt2">The Sea Cabin (up to 4 guests)</option>
+                <option value="both">Both apartments (group stay)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="guests">Number of guests</label>
+              <select id="guests">
+                <option value="">Select...</option>
+                <option value="1">1 guest</option>
+                <option value="2">2 guests</option>
+                <option value="3">3 guests</option>
+                <option value="4">4 guests</option>
+                <option value="5">5 guests</option>
+                <option value="6">6 guests</option>
+                <option value="7+">7+ guests (both apartments)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Your message (optional)</label>
+              <textarea id="message" placeholder="Tell us about your group, any special requirements, or questions you have..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Send Enquiry</button>
+            <p style="font-size: 0.75rem; color: var(--mid); margin-top: 1rem; line-height: 1.6;">We respond within 24 hours. For urgent enquiries call us directly.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Contact strip -->
+      <div class="contact-strip reveal">
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value"><a href="mailto:post@nordstrandacamping.no">post@nordstrandacamping.no</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value"><a href="tel:+4791234567">+47 912 34 567</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value">Nordstranda, Farsund, Norway</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page nav -->
+  <div class="page-nav">
+    <a href="farsund.html" class="page-nav-item">
+      <span class="page-nav-label">← Previous</span>
+      <span class="page-nav-title">Farsund &amp; Lista</span>
+    </a>
+    <a href="apartments.html" class="page-nav-item">
+      <span class="page-nav-label">Back to</span>
+      <span class="page-nav-title">Sea Apartments</span>
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo-hvit.png" alt="Nordstranda Camping" style="height:40px; opacity:0.8; margin-bottom:1rem;">
+          <p>Sea apartments and fishing holidays in Farsund, southern Norway. Direct water access, boat included, year-round availability.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="apartments.html">Sea Apartments</a></li>
+            <li><a href="fishing.html">Fishing</a></li>
+            <li><a href="archipelago.html">The Archipelago</a></li>
+            <li><a href="farsund.html">Farsund &amp; Lista</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Plan your stay</h5>
+          <ul>
+            <li><a href="booking.html">Book Now</a></li>
+            <li><a href="booking.html">Prices &amp; Availability</a></li>
+            <li><a href="booking.html">Getting Here</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="mailto:post@nordstrandacamping.no">post@nordstrandacamping.no</a></li>
+            <li><a href="tel:+4791234567">+47 912 34 567</a></li>
+            <li><a href="#">Nordstranda, Farsund</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Nordstranda Camping. All rights reserved.</span>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
